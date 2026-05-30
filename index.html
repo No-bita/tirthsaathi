@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>TirthSaathi | Luxury Sacred Voyages & Bespoke Pilgrimages</title>
+    <meta name="description" content="Experience high-end bespoke pilgrimages to the world's most sacred destinations including Varanasi, Bhutan, and Kyoto. Cinematic travel, curated for the elite." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚜️</text></svg>" />
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+
+    <!-- Header & Sleek Navigation -->
+    <header class="luxury-header">
+      <div class="logo-container magnetic-target">
+        <a href="#" class="logo">TIRTHSAATHI</a>
+      </div>
+      <div class="header-controls">
+        <!-- Ambient Sound Toggle -->
+        <button id="soundToggle" class="sound-toggle magnetic-target" aria-label="Toggle ambient sound">
+          <span class="sound-waves">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </span>
+          <span class="sound-label">SOUND OFF</span>
+        </button>
+
+        <!-- Elegant Hamburger Menu -->
+        <button id="menuBtn" class="menu-btn magnetic-target" aria-label="Toggle navigation menu">
+          <span class="menu-text">MENU</span>
+          <div class="hamburger">
+            <span class="line"></span>
+            <span class="line"></span>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overlay Navigation Menu -->
+    <nav id="overlayMenu" class="overlay-menu">
+      <div class="nav-background"></div>
+      <div class="nav-content">
+        <ul class="nav-links">
+          <li><a href="#" class="nav-item-link magnetic-target" data-hover-sound><span>I.</span> THE ENTRANCE</a></li>
+          <li><a href="#philosophy" class="nav-item-link magnetic-target" data-hover-sound><span>II.</span> PHILOSOPHY</a></li>
+          <li><a href="#destinations" class="nav-item-link magnetic-target" data-hover-sound><span>III.</span> SACRED VOYAGES</a></li>
+          <li><a href="#inquiry" class="nav-item-link magnetic-target" data-hover-sound><span>IV.</span> THE BESPOKE INQUIRY</a></li>
+        </ul>
+        <div class="nav-footer">
+          <p>TIRTHSAATHI PRIVATE OFFICE &copy; 2026</p>
+          <div class="social-links">
+            <a href="#" class="magnetic-target">INSTAGRAM</a>
+            <a href="#" class="magnetic-target">VIMEO</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Scroll Tracked & Animated Sections -->
+    <main class="smooth-scroll-wrapper">
+      
+      <!-- 1. The Cinematic, Full-Bleed Entry -->
+      <section class="hero-section" id="entrance">
+        <div class="hero-bg-container">
+          <video autoplay muted loop playsinline class="hero-bg-video" poster="/images/hero_background.png" id="heroVideo">
+            <source src="/hero_video.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="word">SACRED</span>
+            <span class="word accent-italic">Sovereignty</span>
+          </h1>
+          <p class="hero-subtitle">Bespoke spiritual pilgrimages designed for the discerning traveler.</p>
+        </div>
+        
+        <!-- Scroll to Discover Prompt -->
+        <div class="scroll-discover">
+          <span class="scroll-text">SCROLL TO DISCOVER</span>
+          <div class="scroll-line-container">
+            <span class="scroll-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. The Philosophy (Editorial Typography & Negative Space) -->
+      <section class="philosophy-section" id="philosophy">
+        <div class="section-container">
+          <div class="philosophy-layout">
+            <div class="col-left reveal-el">
+              <span class="section-tag">I. THE PHILOSOPHY</span>
+              <h2 class="editorial-title">
+                To travel is to seek. To journey with us is to <span class="accent-italic">ascend</span>.
+              </h2>
+            </div>
+            <div class="col-right reveal-el">
+              <p class="body-text large-lead">
+                TirthSaathi orchestrates highly exclusive spiritual voyages, aligning ancient heritage with unparalleled contemporary comfort. We believe negative space, silent reflections, and majestic vistas are the ultimate luxuries of our time.
+              </p>
+              <p class="body-text">
+                Every detail is personally crafted by our private office. From sunrise ceremonies on the private ghats of Varanasi to private access to the hidden cliff temples of Bhutan, we create journeys that transcend the physical.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. The Destinations (Asymmetrical Grid & Parallax) -->
+      <section class="destinations-section" id="destinations">
+        <div class="section-container">
+          <header class="section-header reveal-el">
+            <span class="section-tag">II. THE DESTINATIONS</span>
+            <h2 class="section-title">The Three Sacred Gateways</h2>
+          </header>
+
+          <div class="destinations-grid">
+            
+            <!-- Varanasi -->
+            <div class="destination-card card-large parallax-item reveal-el" data-speed="1.05">
+              <div class="img-wrapper">
+                <img src="/images/varanasi.png" alt="Varanasi dawn ritual" class="dest-image" />
+                <div class="card-overlay"></div>
+              </div>
+              <div class="dest-meta">
+                <span class="dest-number">01</span>
+                <div class="dest-info">
+                  <h3 class="dest-title">Varanasi, India</h3>
+                  <p class="dest-desc">Private sun prayers & boat excursions on the sacred Ganges.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bhutan -->
+            <div class="destination-card card-medium parallax-item reveal-el" data-speed="0.95">
+              <div class="img-wrapper">
+                <img src="/images/bhutan.png" alt="Bhutan Tiger's Nest Monastery" class="dest-image" />
+                <div class="card-overlay"></div>
+              </div>
+              <div class="dest-meta">
+                <span class="dest-number">02</span>
+                <div class="dest-info">
+                  <h3 class="dest-title">Tiger's Nest, Bhutan</h3>
+                  <p class="dest-desc">Helicopter arrivals at remote cliffside sanctuaries.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kyoto -->
+            <div class="destination-card card-small parallax-item reveal-el" data-speed="1.1">
+              <div class="img-wrapper">
+                <img src="/images/kyoto.png" alt="Kyoto Bamboo Path" class="dest-image" />
+                <div class="card-overlay"></div>
+              </div>
+              <div class="dest-meta">
+                <span class="dest-number">03</span>
+                <div class="dest-info">
+                  <h3 class="dest-title">Arashiyama, Kyoto</h3>
+                  <p class="dest-desc">Silent forest meditation & traditional tea ceremonies.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Bespoke Request / Inquiry Form -->
+      <section class="inquiry-section" id="inquiry">
+        <div class="section-container">
+          <div class="inquiry-wrapper reveal-el">
+            <span class="section-tag">III. CONNECT</span>
+            <h2 class="editorial-title">Begin Your <span class="accent-italic">Ascent</span></h2>
+            
+            <form id="inquiryForm" class="inquiry-form" novalidate>
+              <div class="form-group">
+                <input type="text" id="nameInput" required placeholder=" " class="form-input" />
+                <label for="nameInput" class="form-label">YOUR NAME</label>
+                <div class="input-line"></div>
+              </div>
+
+              <div class="form-group">
+                <input type="email" id="emailInput" required placeholder=" " class="form-input" />
+                <label for="emailInput" class="form-label">EMAIL ADDRESS</label>
+                <div class="input-line"></div>
+              </div>
+
+              <div class="form-group">
+                <select id="destinationInput" required class="form-input select-input">
+                  <option value="" disabled selected hidden></option>
+                  <option value="varanasi">Varanasi, India</option>
+                  <option value="bhutan">Tiger's Nest, Bhutan</option>
+                  <option value="kyoto">Arashiyama, Kyoto</option>
+                  <option value="multiverse">Custom Sacred Path</option>
+                </select>
+                <label for="destinationInput" class="form-label">DESIRED GATEWAY</label>
+                <div class="input-line"></div>
+              </div>
+
+              <button type="submit" class="submit-btn magnetic-target" id="submitBtn">
+                <span class="btn-hover-bg"></span>
+                <span class="btn-text">REQUEST AN INVITATION</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="luxury-footer">
+        <div class="section-container footer-content">
+          <div class="footer-brand">
+            <h2 class="footer-logo">TIRTHSAATHI</h2>
+            <p>Sovereign Journeys.</p>
+          </div>
+          <div class="footer-links">
+            <div class="link-col">
+              <h4>EXPLORE</h4>
+              <a href="#entrance" class="magnetic-target">Entrance</a>
+              <a href="#philosophy" class="magnetic-target">Philosophy</a>
+              <a href="#destinations" class="magnetic-target">Gateways</a>
+            </div>
+            <div class="link-col">
+              <h4>LEGAL</h4>
+              <a href="#" class="magnetic-target">Privacy</a>
+              <a href="#" class="magnetic-target">Terms</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 TirthSaathi. Crafted for the ultimate seekers.</p>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
