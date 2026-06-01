@@ -11,15 +11,25 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
     
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚜️</text></svg>" />
+    
+    <!-- Critical Styles to prevent FOUC -->
+    <style>
+      body {
+        background-color: #0b0b0d !important;
+        color: #f5f5f7 !important;
+      }
+      .overlay-menu {
+        display: none !important;
+      }
+      .overlay-menu.active {
+        display: flex !important;
+      }
+    </style>
   </head>
   <body>
-    <!-- Custom Cursor -->
-    <div class="custom-cursor" id="customCursor"></div>
-    <div class="custom-cursor-dot" id="customCursorDot"></div>
-
     <!-- Header & Sleek Navigation -->
     <header class="luxury-header">
       <div class="logo-container magnetic-target">
@@ -27,14 +37,14 @@
       </div>
       <div class="header-controls">
         <!-- Ambient Sound Toggle -->
-        <button id="soundToggle" class="sound-toggle magnetic-target" aria-label="Toggle ambient sound">
+        <button id="soundToggle" class="sound-toggle playing pulse magnetic-target" aria-label="Toggle ambient sound">
           <span class="sound-waves">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
           </span>
-          <span class="sound-label">SOUND OFF</span>
+          <span class="sound-label">TAP FOR SOUND</span>
         </button>
 
         <!-- Elegant Hamburger Menu -->
@@ -54,9 +64,10 @@
       <div class="nav-content">
         <ul class="nav-links">
           <li><a href="#" class="nav-item-link magnetic-target" data-hover-sound><span>I.</span> THE ENTRANCE</a></li>
-          <li><a href="#philosophy" class="nav-item-link magnetic-target" data-hover-sound><span>II.</span> PHILOSOPHY</a></li>
-          <li><a href="#destinations" class="nav-item-link magnetic-target" data-hover-sound><span>III.</span> SACRED VOYAGES</a></li>
-          <li><a href="#inquiry" class="nav-item-link magnetic-target" data-hover-sound><span>IV.</span> THE BESPOKE INQUIRY</a></li>
+          <li><a href="#gift-frame" class="nav-item-link magnetic-target" data-hover-sound><span>II.</span> THE GIFT FRAME</a></li>
+          <li><a href="#shield" class="nav-item-link magnetic-target" data-hover-sound><span>III.</span> THE INVISIBLE SHIELD</a></li>
+          <li><a href="#packages" class="nav-item-link magnetic-target" data-hover-sound><span>IV.</span> MOMENTS WE CRAFT</a></li>
+          <li><a href="#inquiry" class="nav-item-link magnetic-target" data-hover-sound><span>V.</span> THE BESPOKE INQUIRY</a></li>
         </ul>
         <div class="nav-footer">
           <p>TIRTHSAATHI PRIVATE OFFICE &copy; 2026</p>
@@ -74,7 +85,7 @@
       <!-- 1. The Cinematic, Full-Bleed Entry -->
       <section class="hero-section" id="entrance">
         <div class="hero-bg-container">
-          <video autoplay muted loop playsinline class="hero-bg-video" poster="/images/hero_background.png" id="heroVideo">
+          <video autoplay muted loop playsinline class="hero-bg-video" id="heroVideo">
             <source src="/hero_video.mp4" type="video/mp4" />
           </video>
           <div class="hero-overlay"></div>
@@ -96,124 +107,404 @@
         </div>
       </section>
 
-      <!-- 2. The Philosophy (Editorial Typography & Negative Space) -->
-      <section class="philosophy-section" id="philosophy">
+      <!-- 2. The Gift Frame -->
+      <section class="gift-frame-section" id="gift-frame">
         <div class="section-container">
-          <div class="philosophy-layout">
+          <div class="gift-frame-layout">
+            <!-- Left: Headline + Copy -->
             <div class="col-left reveal-el">
-              <span class="section-tag">I. THE PHILOSOPHY</span>
+              <span class="section-tag">II. THE GIFT FRAME</span>
               <h2 class="editorial-title">
-                To travel is to seek. To journey with us is to <span class="accent-italic">ascend</span>.
+                They gave you everything.<br>Give them <span class="accent-italic">this</span>.
               </h2>
-            </div>
-            <div class="col-right reveal-el">
               <p class="body-text large-lead">
-                TirthSaathi orchestrates highly exclusive spiritual voyages, aligning ancient heritage with unparalleled contemporary comfort. We believe negative space, silent reflections, and majestic vistas are the ultimate luxuries of our time.
+                Your parents spent a lifetime putting your dreams first. A pilgrimage has always been on their list — but never quite happened. The crowded buses. The exhausting logistics. The worry of unfamiliar places at their age. TirthSaathi exists so you can finally say yes.
               </p>
-              <p class="body-text">
-                Every detail is personally crafted by our private office. From sunrise ceremonies on the private ghats of Varanasi to private access to the hidden cliff temples of Bhutan, we create journeys that transcend the physical.
-              </p>
+            </div>
+            
+            <!-- Right: WhatsApp-style message thread -->
+            <div class="col-right reveal-el">
+              <div class="chat-container">
+                <div class="chat-header">
+                  <span class="chat-header-title">A CONVERSATION BETWEEN JOURNEYS</span>
+                  <span class="chat-header-sender">YOU</span>
+                </div>
+                <div class="chat-messages">
+                  <div class="chat-bubble chat-sent">
+                    <p>Maa, your Varanasi trip is confirmed for November. Everything is taken care of.</p>
+                  </div>
+                  <div class="chat-bubble-label">MAA</div>
+                  <div class="chat-bubble chat-received">
+                    <p>Beta, we don't need all this... it's too much.</p>
+                  </div>
+                  <div class="chat-bubble-label">YOU</div>
+                  <div class="chat-bubble chat-sent">
+                    <p>It's not too much. It's exactly enough.</p>
+                  </div>
+                  <div class="chat-bubble-label">MAA</div>
+                  <div class="chat-bubble chat-received">
+                    <p>Your father cried at the Ganga aarti last evening. He hasn't stopped talking about it.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. The Destinations (Asymmetrical Grid & Parallax) -->
-      <section class="destinations-section" id="destinations">
+      <!-- Editorial Quote Divider -->
+      <section class="quote-divider-section reveal-el">
+        <div class="section-container">
+          <blockquote class="editorial-quote">
+            "The most profound journeys are the ones you give."
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 3. The Invisible Shield -->
+      <section class="shield-section" id="shield">
         <div class="section-container">
           <header class="section-header reveal-el">
-            <span class="section-tag">II. THE DESTINATIONS</span>
-            <h2 class="section-title">The Three Sacred Gateways</h2>
+            <span class="section-tag">III. THE INVISIBLE SHIELD</span>
+            <h2 class="editorial-title">Everything taken care of.<br>So you can <span class="accent-italic">stop worrying</span>.</h2>
+            <p class="body-text large-lead" style="margin-top: 24px; max-width: 900px;">
+              When your parents travel with TirthSaathi, you know exactly where they are, how they're doing, and what they're experiencing — without being there. That peace of mind is the real luxury we offer.
+            </p>
           </header>
+          
+          <div class="shield-grid-table">
+            <div class="shield-col reveal-el">
+              <h3 class="shield-col-title">You stay in the loop</h3>
+              <p class="shield-col-desc">
+                Gentle updates reach you directly. "Your mother has completed the Kashi Vishwanath darshan and is resting at the villa."
+              </p>
+              <div class="shield-col-footer">
+                <span class="shield-col-feeling">You feel: connected, not intrusive</span>
+              </div>
+            </div>
+            <div class="shield-col reveal-el">
+              <h3 class="shield-col-title">They carry nothing</h3>
+              <p class="shield-col-desc">
+                No negotiating with auto drivers. No hauling luggage up ghat stairs. Door-to-temple, assisted at every step.
+              </p>
+              <div class="shield-col-footer">
+                <span class="shield-col-feeling">You feel: confident they're safe</span>
+              </div>
+            </div>
+            <div class="shield-col reveal-el">
+              <h3 class="shield-col-title">Medical-grade care</h3>
+              <p class="shield-col-desc">
+                24/7 doctor on call. Dietary preferences vetted.
+              </p>
+              <div class="shield-col-footer">
+                <span class="shield-col-feeling">You feel: free to be present remotely</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="shield-bottom-indicator reveal-el">
+            <span class="scroll-down-arrow">↓</span>
+          </div>
+        </div>
+      </section>
 
-          <div class="destinations-grid">
+      <!-- 4. Moments We Craft (Cinematic Scroll) -->
+      <section class="packages-section" id="packages">
+        <!-- Section Intro Block -->
+        <div class="moments-intro-block">
+          <div class="moments-label">IV. THE MOMENTS WE CRAFT</div>
+          <h2 class="moments-intro-title">A day in Kashi, composed for <em>them.</em></h2>
+          <p class="moments-intro-body">A curated sequence of Varanasi's most sacred encounters, paced carefully for their energy, dignity, and comfort.</p>
+        </div>
+
+        <div class="timeline-wrap">
+          <!-- Sticky Time Rail -->
+          <div class="time-rail">
+            <div class="time-sticky">
+              <span class="time-label active" data-moment="moment-01">DAWN</span>
+              <span class="time-label" data-moment="moment-02">MORNING</span>
+              <span class="time-label" data-moment="moment-03">MID-MORNING</span>
+              <span class="time-label" data-moment="moment-04">AFTERNOON</span>
+              <span class="time-label" data-moment="moment-05">EVENING</span>
+              <span class="time-label" data-moment="moment-06">NIGHT</span>
+            </div>
+          </div>
+
+          <!-- Moments Track -->
+          <div class="moments-track">
             
-            <!-- Varanasi -->
-            <div class="destination-card card-large parallax-item reveal-el" data-speed="1.05">
-              <div class="img-wrapper">
-                <img src="/images/varanasi.png" alt="Varanasi dawn ritual" class="dest-image" />
-                <div class="card-overlay"></div>
+            <!-- Moment 01 -->
+            <div class="moment-section" id="moment-01" data-time="DAWN">
+              <div class="moment-bg-container">
+                <img src="/images/moments/varanasi_dawn.png" alt="Dawn boat journey" class="moment-bg-img" />
+                <div class="moment-bg-overlay"></div>
               </div>
-              <div class="dest-meta">
-                <span class="dest-number">01</span>
-                <div class="dest-info">
-                  <h3 class="dest-title">Varanasi, India</h3>
-                  <p class="dest-desc">Private sun prayers & boat excursions on the sacred Ganges.</p>
+              <span class="ghost-number">01</span>
+              <div class="moment-content-wrap">
+                <div class="moment-time-badge">
+                  <span>5:00 AM | DAWN</span>
+                  <div class="moment-badge-line"></div>
+                </div>
+                <h3 class="moment-headline">The Ganga before the world <em>wakes up.</em></h3>
+                <p class="moment-scene">They step onto the boat in the dark. The boatman knows to go slowly. Around them, the river is still — just the sound of oars, a distant conch, and the first light beginning to spread across the eastern bank. Your father hasn't said a word. He doesn't need to.</p>
+                
+                <div class="moment-buyer-reassurance">
+                  <div class="reassurance-label">WHAT WE HANDLE</div>
+                  <button class="details-toggle-btn">SEE DETAILS ↓</button>
+                  <div class="details-panel">
+                    <ul class="details-ul">
+                      <li class="details-li">Private boat — no shared vessel, no strangers</li>
+                      <li class="details-li">All 84 ghats narrated at their pace</li>
+                      <li class="details-li">Ganga Aarti witnessed from the water, not the crowd</li>
+                      <li class="details-li">Hot chai and fresh poha served on board</li>
+                      <li class="details-li">Vehicle waiting at the ghat immediately after</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Bhutan -->
-            <div class="destination-card card-medium parallax-item reveal-el" data-speed="0.95">
-              <div class="img-wrapper">
-                <img src="/images/bhutan.png" alt="Bhutan Tiger's Nest Monastery" class="dest-image" />
-                <div class="card-overlay"></div>
+            <!-- Moment 02 -->
+            <div class="moment-section" id="moment-02" data-time="MORNING">
+              <div class="moment-bg-container">
+                <img src="/images/moments/varanasi_morning.png" alt="Morning spire" class="moment-bg-img" />
+                <div class="moment-bg-overlay"></div>
               </div>
-              <div class="dest-meta">
-                <span class="dest-number">02</span>
-                <div class="dest-info">
-                  <h3 class="dest-title">Tiger's Nest, Bhutan</h3>
-                  <p class="dest-desc">Helicopter arrivals at remote cliffside sanctuaries.</p>
+              <span class="ghost-number">02</span>
+              <div class="moment-content-wrap">
+                <div class="moment-time-badge">
+                  <span>7:30 AM | MORNING</span>
+                  <div class="moment-badge-line"></div>
+                </div>
+                <h3 class="moment-headline">The bells of Kashi Vishwanath. The sound your mother has <em>waited a lifetime</em> to hear up close.</h3>
+                <p class="moment-scene">Through the narrow gullies of the old city — lanes too small for cars, just wide enough for faith. Our guide walks beside them, not ahead. At KVT, there is no queue. The priests are expecting them. They take their time.</p>
+                
+                <div class="moment-buyer-reassurance">
+                  <div class="reassurance-label">WHAT WE HANDLE</div>
+                  <button class="details-toggle-btn">SEE DETAILS ↓</button>
+                  <div class="details-panel">
+                    <ul class="details-ul">
+                      <li class="details-li">VIP darshan at KVT — arranged in advance, no waiting</li>
+                      <li class="details-li">Sankat Mochan and Kaal Bhairav included</li>
+                      <li class="details-li">Expert storyteller-guide, not just a translator</li>
+                      <li class="details-li">Prasad and puja materials arranged beforehand</li>
+                      <li class="details-li">Mobility support at every step</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Kyoto -->
-            <div class="destination-card card-small parallax-item reveal-el" data-speed="1.1">
-              <div class="img-wrapper">
-                <img src="/images/kyoto.png" alt="Kyoto Bamboo Path" class="dest-image" />
-                <div class="card-overlay"></div>
+            <!-- Moment 03 -->
+            <div class="moment-section" id="moment-03" data-time="MID-MORNING">
+              <div class="moment-bg-container">
+                <img src="/images/moments/varanasi_food.png" alt="Kachori Gali" class="moment-bg-img" />
+                <div class="moment-bg-overlay"></div>
               </div>
-              <div class="dest-meta">
-                <span class="dest-number">03</span>
-                <div class="dest-info">
-                  <h3 class="dest-title">Arashiyama, Kyoto</h3>
-                  <p class="dest-desc">Silent forest meditation & traditional tea ceremonies.</p>
+              <span class="ghost-number">03</span>
+              <div class="moment-content-wrap">
+                <div class="moment-time-badge">
+                  <span>10:00 AM | MID-MORNING</span>
+                  <div class="moment-badge-line"></div>
+                </div>
+                <h3 class="moment-headline">Kachori Gali. The smell alone is <em>worth the journey.</em></h3>
+                <p class="moment-scene">Your parents grew up hearing about this lane. Now they're standing in it, katori in hand, the hot kachori exactly as described. The chai comes without asking. The rickshaw is waiting around the corner. There is no rush. There never is.</p>
+                
+                <div class="moment-buyer-reassurance">
+                  <div class="reassurance-label">WHAT WE HANDLE</div>
+                  <button class="details-toggle-btn">SEE DETAILS ↓</button>
+                  <div class="details-panel">
+                    <ul class="details-ul">
+                      <li class="details-li">5–6 curated food stops through the old city</li>
+                      <li class="details-li">All dietary preferences accommodated</li>
+                      <li class="details-li">Hygiene-vetted vendors only</li>
+                      <li class="details-li">Story of each dish and its Kashi connection</li>
+                      <li class="details-li">Private rickshaw between every stop</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Moment 04 -->
+            <div class="moment-section" id="moment-04" data-time="AFTERNOON">
+              <div class="moment-bg-container">
+                <img src="/images/moments/varanasi_rest.png" alt="Serene Rest" class="moment-bg-img" />
+                <div class="moment-bg-overlay"></div>
+              </div>
+              <span class="ghost-number">04</span>
+              <div class="moment-content-wrap">
+                <div class="moment-time-badge">
+                  <span>2:00 PM | AFTERNOON</span>
+                  <div class="moment-badge-line"></div>
+                </div>
+                <h3 class="moment-headline">Rest. Real rest. <em>Not the kind you feel guilty about.</em></h3>
+                <p class="moment-scene">We build stillness into the day deliberately. Cool, quiet, exactly what they need. No rush, no crowded lobbies. Just the soft hum of the AC in their heritage villa room, and the afternoon light shifting across the high ceiling.</p>
+                
+                <div class="moment-buyer-reassurance">
+                  <div class="reassurance-label">WHAT WE HANDLE</div>
+                  <button class="details-toggle-btn">SEE DETAILS ↓</button>
+                  <div class="details-panel">
+                    <ul class="details-ul">
+                      <li class="details-li">Pace designed around their age and energy</li>
+                      <li class="details-li">Rest built into every day — not an afterthought</li>
+                      <li class="details-li">Satvik lunch arranged at their accommodation</li>
+                      <li class="details-li">Doctor on call throughout</li>
+                      <li class="details-li">You receive a midday update — they're comfortable</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Moment 05 -->
+            <div class="moment-section" id="moment-05" data-time="EVENING">
+              <div class="moment-bg-container">
+                <img src="/images/moments/varanasi_aarti.png" alt="Ganga Aarti Ceremony" class="moment-bg-img" />
+                <div class="moment-bg-overlay"></div>
+              </div>
+              <span class="ghost-number">05</span>
+              <div class="moment-content-wrap">
+                <div class="moment-time-badge">
+                  <span>6:30 PM | EVENING</span>
+                  <div class="moment-badge-line"></div>
+                </div>
+                <h3 class="moment-headline">The Ganga Aarti. Close enough to <em>feel the fire.</em></h3>
+                <p class="moment-scene">Not from behind a railing with a thousand strangers pressing in. Their seats are reserved. The priests move in front of them. The lamps rise. The sound of the conch fills the air. Your mother's eyes are closed. She is not watching — she is present.</p>
+                
+                <div class="moment-buyer-reassurance">
+                  <div class="reassurance-label">WHAT WE HANDLE</div>
+                  <button class="details-toggle-btn">SEE DETAILS ↓</button>
+                  <div class="details-panel">
+                    <ul class="details-ul">
+                      <li class="details-li">Reserved front position — seated, comfortable, close</li>
+                      <li class="details-li">Flower diya offered in their names</li>
+                      <li class="details-li">Guide present throughout</li>
+                      <li class="details-li">Photography assistance if they want it</li>
+                      <li class="details-li">Vehicle waiting the moment it ends</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Moment 06 -->
+            <div class="moment-section" id="moment-06" data-time="NIGHT">
+              <div class="moment-bg-container">
+                <img src="/images/moments/varanasi_night.png" alt="Sitar Performance" class="moment-bg-img" />
+                <div class="moment-bg-overlay"></div>
+              </div>
+              <span class="ghost-number">06</span>
+              <div class="moment-content-wrap">
+                <div class="moment-time-badge">
+                  <span>9:00 PM | NIGHT</span>
+                  <div class="moment-badge-line"></div>
+                </div>
+                <h3 class="moment-headline">The bhajans they know by heart — <em>sung live, just for them.</em></h3>
+                <p class="moment-scene">A quiet rooftop. A local musician who was briefed on their favourites three days ago. The city below, the river beyond. Your father hums along without realising it. Your mother looks at him. This is what you gave them.</p>
+                
+                <div class="moment-buyer-reassurance">
+                  <div class="reassurance-label">WHAT WE HANDLE</div>
+                  <button class="details-toggle-btn">SEE DETAILS ↓</button>
+                  <div class="details-panel">
+                    <ul class="details-ul">
+                      <li class="details-li">Private session — only them, no shared group</li>
+                      <li class="details-li">Musician briefed on bhajan preferences in advance</li>
+                      <li class="details-li">Satvik dinner served alongside</li>
+                      <li class="details-li">Rooftop or ghat setting based on preference</li>
+                      <li class="details-li">No schedule after this — the night is theirs</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
 
           </div>
         </div>
+
+        <!-- Moments CTA Strip -->
+        <div class="moments-cta-strip">
+          <div class="moments-cta-text">
+            Tell us who they are. We will design what is theirs.
+          </div>
+          <button class="moments-cta-btn" id="momentsCtaBtn">BEGIN THE INQUIRY</button>
+        </div>
       </section>
 
-      <!-- 4. Bespoke Request / Inquiry Form -->
+      <!-- 5. Bespoke Request / Inquiry Form -->
       <section class="inquiry-section" id="inquiry">
         <div class="section-container">
-          <div class="inquiry-wrapper reveal-el">
-            <span class="section-tag">III. CONNECT</span>
-            <h2 class="editorial-title">Begin Your <span class="accent-italic">Ascent</span></h2>
-            
-            <form id="inquiryForm" class="inquiry-form" novalidate>
-              <div class="form-group">
-                <input type="text" id="nameInput" required placeholder=" " class="form-input" />
-                <label for="nameInput" class="form-label">YOUR NAME</label>
-                <div class="input-line"></div>
+          <div class="inquiry-layout reveal-el">
+            <!-- Left Info Panel -->
+            <div class="inquiry-info-col">
+              <span class="section-tag">V. THE BESPOKE INQUIRY</span>
+              <h2 class="editorial-title">Begin Your <span class="accent-italic">Ascent</span></h2>
+              <p class="body-text large-lead" style="margin-top: 24px;">
+                TirthSaathi Private Office orchestrates a highly selective number of spiritual voyages each season. We invite you to share your parents' travel requirements.
+              </p>
+              <p class="body-text" style="margin-top: 20px;">
+                An invitation advisor will review your request and connect with you personally within 24 hours to begin mapping their sacred pathway.
+              </p>
+              
+              <div class="inquiry-office-meta">
+                <div class="meta-block">
+                  <span class="meta-tag">PRIVATE OFFICE</span>
+                  <a href="mailto:inquire@tirthsaathi.com" class="meta-link magnetic-target">inquire@tirthsaathi.com</a>
+                </div>
+                <div class="meta-block" style="margin-top: 25px;">
+                  <span class="meta-tag">RESERVATIONS</span>
+                  <a href="tel:+9105422458890" class="meta-link magnetic-target">+91 (0) 542 245 8890</a>
+                </div>
               </div>
+            </div>
 
-              <div class="form-group">
-                <input type="email" id="emailInput" required placeholder=" " class="form-input" />
-                <label for="emailInput" class="form-label">EMAIL ADDRESS</label>
-                <div class="input-line"></div>
-              </div>
+            <!-- Right Form Panel -->
+            <div class="inquiry-form-col">
+              <form id="inquiryForm" class="inquiry-form" novalidate>
+                <div class="form-group">
+                  <input type="text" id="nameInput" required placeholder=" " class="form-input" />
+                  <label for="nameInput" class="form-label">YOUR NAME</label>
+                  <div class="input-line"></div>
+                </div>
 
-              <div class="form-group">
-                <select id="destinationInput" required class="form-input select-input">
-                  <option value="" disabled selected hidden></option>
-                  <option value="varanasi">Varanasi, India</option>
-                  <option value="bhutan">Tiger's Nest, Bhutan</option>
-                  <option value="kyoto">Arashiyama, Kyoto</option>
-                  <option value="multiverse">Custom Sacred Path</option>
-                </select>
-                <label for="destinationInput" class="form-label">DESIRED GATEWAY</label>
-                <div class="input-line"></div>
-              </div>
+                <div class="form-group">
+                  <input type="email" id="emailInput" required placeholder=" " class="form-input" />
+                  <label for="emailInput" class="form-label">EMAIL ADDRESS</label>
+                  <div class="input-line"></div>
+                </div>
 
-              <button type="submit" class="submit-btn magnetic-target" id="submitBtn">
-                <span class="btn-hover-bg"></span>
-                <span class="btn-text">REQUEST AN INVITATION</span>
-              </button>
-            </form>
+                <div class="form-group">
+                  <select id="destinationInput" required class="form-input select-input">
+                    <option value="" disabled selected hidden></option>
+                    <option value="varanasi">Varanasi, India</option>
+                    <option value="multiverse">Custom Sacred Path</option>
+                  </select>
+                  <label for="destinationInput" class="form-label">DESIRED GATEWAY</label>
+                  <div class="input-line"></div>
+                </div>
+
+                <div class="form-checkbox-group">
+                  <label class="form-checkbox-label">
+                    <input type="checkbox" id="whatsappUpdate" class="form-checkbox" />
+                    <span class="custom-checkbox-box"></span>
+                    <span class="checkbox-text">Send real-time WhatsApp updates on my parents' travel progress</span>
+                  </label>
+                </div>
+
+                <div class="form-checkbox-group">
+                  <label class="form-checkbox-label">
+                    <input type="checkbox" id="mobilityRequired" class="form-checkbox" />
+                    <span class="custom-checkbox-box"></span>
+                    <span class="checkbox-text">My parents require special mobility or custom dietary accommodations</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="submit-btn magnetic-target" id="submitBtn">
+                  <span class="btn-hover-bg"></span>
+                  <span class="btn-text">REQUEST AN INVITATION</span>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -223,14 +514,14 @@
         <div class="section-container footer-content">
           <div class="footer-brand">
             <h2 class="footer-logo">TIRTHSAATHI</h2>
-            <p>Sovereign Journeys.</p>
+            <p class="footer-tagline">Sovereign spiritual voyages.</p>
           </div>
           <div class="footer-links">
             <div class="link-col">
               <h4>EXPLORE</h4>
               <a href="#entrance" class="magnetic-target">Entrance</a>
-              <a href="#philosophy" class="magnetic-target">Philosophy</a>
-              <a href="#destinations" class="magnetic-target">Gateways</a>
+              <a href="#gift-frame" class="magnetic-target">The Gift Frame</a>
+              <a href="#packages" class="magnetic-target">Moments We Craft</a>
             </div>
             <div class="link-col">
               <h4>LEGAL</h4>
@@ -244,6 +535,42 @@
         </div>
       </footer>
     </main>
+
+    <!-- Package Details Modal -->
+    <div id="packageModal" class="pkg-modal">
+      <div class="pkg-modal-backdrop"></div>
+      <div class="pkg-modal-container">
+        <button id="closeModalBtn" class="close-modal-btn magnetic-target" aria-label="Close modal">
+          <span>CLOSE</span>
+          <div class="close-icon">&times;</div>
+        </button>
+        <div class="pkg-modal-body">
+          <div class="pkg-modal-image-panel">
+            <img id="modalPkgImage" src="" alt="Package Image" />
+          </div>
+          <div class="pkg-modal-info-panel">
+            <span id="modalPkgSpec" class="modal-spec">5 DAYS / CRUISE</span>
+            <h2 id="modalPkgTitle" class="modal-title">The Ganges Awakening</h2>
+            <div class="modal-divider"></div>
+            <p id="modalPkgDesc" class="modal-desc">
+              Experience the mystical rituals of Varanasi from the absolute luxury of a private cruise. Features dawn sun prayers, private yogic scholars, and organic fine dining on the water.
+            </p>
+            <div class="modal-highlights">
+              <h4>HIGHLIGHTS</h4>
+              <ul id="modalPkgHighlights">
+                <li>Sunrise boat journey on the holy Ganges</li>
+                <li>Exclusive interaction with chief temple priests</li>
+                <li>Gourmet satvik cuisine by a Michelin-starred chef</li>
+              </ul>
+            </div>
+            <div class="modal-footer-action">
+              <span id="modalPkgPrice" class="modal-price">$18,500 / Guest</span>
+              <button id="modalBookBtn" class="book-pkg-btn magnetic-target">INQUIRE ABOUT THIS VOYAGE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

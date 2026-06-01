@@ -23,60 +23,13 @@ const initScroll = () => {
 };
 
 // ==========================================
-// 2. Custom Magnetic Cursor
+// 2. Audio Hover Feedback Setup
 // ==========================================
-const cursor = document.getElementById('customCursor');
-const cursorDot = document.getElementById('customCursorDot');
-
-let mouse = { x: 0, y: 0 };
-let cursorOuter = { x: 0, y: 0 };
-let cursorInner = { x: 0, y: 0 };
-
-window.addEventListener('mousemove', (e) => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-});
-
-// Interpolation (lerp) loop for buttery cursor movements
-const renderCursor = () => {
-  // Lerp outer cursor
-  cursorOuter.x += (mouse.x - cursorOuter.x) * 0.15;
-  cursorOuter.y += (mouse.y - cursorOuter.y) * 0.15;
-  cursor.style.transform = `translate3d(${cursorOuter.x}px, ${cursorOuter.y}px, 0) translate(-50%, -50%)`;
-
-  // Lerp inner dot
-  cursorInner.x += (mouse.x - cursorInner.x) * 0.35;
-  cursorInner.y += (mouse.y - cursorInner.y) * 0.35;
-  cursorDot.style.transform = `translate3d(${cursorInner.x}px, ${cursorInner.y}px, 0) translate(-50%, -50%)`;
-
-  requestAnimationFrame(renderCursor);
-};
-
-// Magnetic hover effects
-const initCursorHover = () => {
+const initAudioHoverFeedback = () => {
   const targets = document.querySelectorAll('.magnetic-target');
-
   targets.forEach((target) => {
     target.addEventListener('mouseenter', () => {
-      cursor.classList.add('hovering');
       playTone('hover');
-    });
-
-    target.addEventListener('mousemove', (e) => {
-      const rect = target.getBoundingClientRect();
-      const targetX = rect.left + rect.width / 2;
-      const targetY = rect.top + rect.height / 2;
-
-      // Magnetic pull: slide the cursor toward center of the element
-      mouse.x = targetX + (e.clientX - targetX) * 0.35;
-      mouse.y = targetY + (e.clientY - targetY) * 0.35;
-
-      cursor.classList.add('magnetic');
-    });
-
-    target.addEventListener('mouseleave', () => {
-      cursor.classList.remove('hovering');
-      cursor.classList.remove('magnetic');
     });
   });
 };
@@ -88,7 +41,7 @@ let audioCtx = null;
 let droneGain = null;
 let audioBuffer = null;
 let audioSource = null;
-let soundPlaying = false;
+let soundPlaying = true; // Sound ON by default
 let audioLoading = false;
 
 const initAudio = async () => {
@@ -100,7 +53,7 @@ const initAudio = async () => {
   droneGain.gain.setValueAtTime(0, audioCtx.currentTime);
 
   try {
-    const response = await fetch('/har_har_mahadev.mp3');
+    const response = await fetch('/Har%20Har%20Mahadev.mp3');
     const arrayBuffer = await response.arrayBuffer();
     audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
     
@@ -116,10 +69,15 @@ const initAudio = async () => {
   }
 };
 
-const startAutoplay = async () => {
+const startAutoplay = async (e) => {
+  // If the user's first interaction was clicking the sound toggle,
+  // do not autoplay here; let the toggleSound event handler handle it.
+  if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('#soundToggle')) {
+    return;
+  }
+
   // Remove event listeners immediately to prevent double calls
   window.removeEventListener('click', startAutoplay);
-  window.removeEventListener('scroll', startAutoplay);
   window.removeEventListener('touchstart', startAutoplay);
   window.removeEventListener('keydown', startAutoplay);
 
@@ -128,23 +86,39 @@ const startAutoplay = async () => {
     await audioCtx.resume();
   }
 
-  const btn = document.getElementById('soundToggle');
-  const label = btn.querySelector('.sound-label');
+  // Sync video to the beginning when the audio starts
+  const video = document.getElementById('heroVideo');
+  if (video) {
+    video.currentTime = 0;
+    try {
+      await video.play();
+    } catch (err) {
+      console.error('Failed to play video on sync:', err);
+    }
+  }
 
-  // Fade in the ambient audio
-  droneGain.gain.setTargetAtTime(0.5, audioCtx.currentTime, 1.5);
-  btn.classList.add('playing');
-  label.textContent = 'SOUND ON';
-  soundPlaying = true;
+  // If the user hasn't explicitly muted it, fade in the ambient audio
+  if (soundPlaying) {
+    droneGain.gain.setTargetAtTime(0.5, audioCtx.currentTime, 1.5);
+    const btn = document.getElementById('soundToggle');
+    const label = btn.querySelector('.sound-label');
+    btn.classList.add('playing');
+    btn.classList.remove('pulse');
+    label.textContent = 'SOUND ON';
+  }
 };
 
 // Listen for first interaction to trigger audio safely (due to autoplay policy)
 window.addEventListener('click', startAutoplay);
-window.addEventListener('scroll', startAutoplay);
 window.addEventListener('touchstart', startAutoplay);
 window.addEventListener('keydown', startAutoplay);
 
 const toggleSound = async () => {
+  // Disable autoplay since user took manual control
+  window.removeEventListener('click', startAutoplay);
+  window.removeEventListener('touchstart', startAutoplay);
+  window.removeEventListener('keydown', startAutoplay);
+
   if (!audioCtx) {
     await initAudio();
   }
@@ -155,6 +129,7 @@ const toggleSound = async () => {
 
   const btn = document.getElementById('soundToggle');
   const label = btn.querySelector('.sound-label');
+  btn.classList.remove('pulse');
 
   if (!soundPlaying) {
     // Fade in
@@ -244,7 +219,7 @@ const initScrollAnimations = () => {
         const speed = parseFloat(item.getAttribute('data-speed')) || 1;
         // Shift item slowly based on speed ratio
         const yOffset = (scrollY * (1 - speed)) * 0.15;
-        const img = item.querySelector('.dest-image');
+        const img = item.querySelector('.dest-image, .chronicle-image');
         if (img) {
           img.style.transform = `scale(1.05) translateY(${yOffset}px)`;
         }
@@ -337,15 +312,104 @@ const initForm = () => {
 };
 
 // ==========================================
+// 7. Package Modal & Interactivity
+// ==========================================
+const packagesData = {
+  varanasi: {
+    title: "The Ganges Awakening",
+    spec: "01 / 5 DAYS · INDIA · PRIVATE RIVER SUITE",
+    image: "/images/varanasi.png",
+    desc: "Sunrise prayers from a private boat, bypassing the ghat crowds entirely. Private Kashi Vishwanath access. A satvik chef who knows exactly what your parents eat at home. This is Varanasi without the overwhelm — only the sacred.",
+    price: "Starts ₹1.8L / Guest",
+    highlights: [
+      "Boarding directly from private luxury vehicles (no stair navigation needed)",
+      "Sunrise Aarti prayers led by chief pundits on the cruise deck",
+      "One-on-one sessions with senior spiritual scholars and historians",
+      "Gourmet customized satvik cuisine catering to all dietary preferences"
+    ],
+    selectVal: "varanasi"
+  }
+};
+
+const initMoments = () => {
+  // Collapsible details toggle
+  const toggleBtns = document.querySelectorAll('.details-toggle-btn');
+  toggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.nextElementSibling; // the .details-panel
+      if (panel) {
+        btn.classList.toggle('active');
+        const isOpen = btn.classList.contains('active');
+        panel.style.maxHeight = isOpen ? '300px' : '0px';
+        btn.textContent = isOpen ? 'HIDE DETAILS ↑' : 'SEE DETAILS ↓';
+        playTone('click');
+      }
+    });
+  });
+
+  // CTA strip button scroll down
+  const momentsCtaBtn = document.getElementById('momentsCtaBtn');
+  if (momentsCtaBtn) {
+    momentsCtaBtn.addEventListener('click', () => {
+      const formSec = document.getElementById('inquiry');
+      if (formSec && lenis) {
+        lenis.scrollTo(formSec, { duration: 1.8 });
+      }
+      playTone('click');
+    });
+  }
+
+  // IntersectionObserver for active-time-label updates and moment fades
+  const moments = document.querySelectorAll('.moment-section');
+  const timeLabels = document.querySelectorAll('.time-label');
+
+  const momentObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // Fade in animations
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    root: null,
+    threshold: 0.1
+  });
+
+  // Second observer specifically for updating the sticky time-of-day rail at 30% threshold
+  const labelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        timeLabels.forEach(label => {
+          if (label.getAttribute('data-moment') === id) {
+            label.classList.add('active');
+          } else {
+            label.classList.remove('active');
+          }
+        });
+      }
+    });
+  }, {
+    root: null,
+    threshold: 0.3
+  });
+
+  moments.forEach(m => {
+    momentObserver.observe(m);
+    labelObserver.observe(m);
+  });
+};
+
+// ==========================================
 // Initialization
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
   initScroll();
-  renderCursor();
-  initCursorHover();
+  initAudioHoverFeedback();
   initScrollAnimations();
   initNavigation();
   initForm();
+  initMoments();
 
   // Sound toggle activation
   document.getElementById('soundToggle').addEventListener('click', toggleSound);
